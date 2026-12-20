@@ -149,8 +149,9 @@ def _enforce(
     except SQLAlchemyError as exc:
         db.rollback()
         logger.error(
-            "Rate-limit persistence failed error_type=%s",
+            "Rate-limit persistence failed error_type=%s db_error=%s",
             type(exc).__name__,
+            str(getattr(exc, "orig", "Unknown database error"))[:500],
         )
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
