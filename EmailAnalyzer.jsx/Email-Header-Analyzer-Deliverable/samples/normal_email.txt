@@ -1,0 +1,9 @@
+From: Google <no-reply@google.com>
+To: user@gmail.com
+Subject: Your Google Account Security Alert
+Date: Sun, 23 Aug 2026 10:30:00 +0000
+Reply-To: no-reply@google.com
+Return-Path: <no-reply@google.com>
+Message-ID: <abc123@google.com>
+Received: from mail.google.com (142.250.72.14)
+Authentication-Results: mail.google.com; spf=pass; dkim=pass; dmarc=pass;

@@ -1,0 +1,9 @@
+From: PayPal Security <attacker@gmail.com>
+To: victim@gmail.com
+Subject: Urgent Account Verification
+Date: Sun, 23 Aug 2026 10:30:00 +0000
+Reply-To: attacker@gmail.com
+Return-Path: <attacker@gmail.com>
+Message-ID: <123456@gmail.com>
+Received: from mail.example.com (203.0.113.45)
+Authentication-Results: mail.example.com; spf=fail; dkim=fail; dmarc=fail;

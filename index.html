@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield 360</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0b111e',
+              card: '#111927',
+              sidebar: '#0d1322',
+              border: '#1f293d',
+              accent: '#2563eb'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom CSS for Ring Donut Chart */
+    .donut-chart {
+      background: conic-gradient(
+        #22c55e 0% 35.2%,
+        #eab308 35.2% 64.9%,
+        #ef4444 64.9% 88.3%,
+        #a855f7 88.3% 100%
+      );
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f293d;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-[#0b111e] text-slate-200 font-sans antialiased flex h-screen overflow-hidden">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="w-64 bg-[#0d1322] border-r border-[#1a2333] flex flex-col justify-between p-4 flex-shrink-0">
+    <div>
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 px-2 py-3 mb-4">
+        <div class="p-2 bg-blue-600/20 text-blue-500 rounded-lg border border-blue-500/30">
+          <i data-lucide="shield" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-white tracking-wide">CyberShield 360</h1>
+          <p class="text-[10px] text-slate-400">AI-Powered Cybersecurity Platform</p>
+        </div>
+      </div>
+
+      <!-- Dashboard Button -->
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 text-white font-medium text-sm shadow-lg shadow-blue-500/20 mb-6">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        Dashboard
+      </a>
+
+      <!-- Security Tools Navigation -->
+      <div class="mb-4">
+        <p class="text-[11px] font-semibold text-slate-500 uppercase px-3 mb-2 tracking-wider">Security Tools</p>
+        <ul class="space-y-1 text-sm">
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/40">
+              <i data-lucide="bug" class="w-4 h-4 text-red-500"></i> Phishing Detector
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/40">
+              <i data-lucide="globe" class="w-4 h-4 text-emerald-400"></i> Website Checker
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/40">
+              <i data-lucide="file-lock" class="w-4 h-4 text-yellow-500"></i> File Security
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/40">
+              <i data-lucide="key-round" class="w-4 h-4 text-orange-400"></i> Password Analyzer
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/40">
+              <i data-lucide="mail" class="w-4 h-4 text-amber-500"></i> Email Analyzer
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/40">
+              <i data-lucide="qr-code" class="w-4 h-4 text-cyan-400"></i> QR Scanner
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/40">
+              <i data-lucide="search" class="w-4 h-4 text-blue-400"></i> IP / DNS Lookup
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/40">
+              <i data-lucide="network" class="w-4 h-4 text-purple-400"></i> Port Scanner
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Other Navigation -->
+      <div>
+        <p class="text-[11px] font-semibold text-slate-500 uppercase px-3 mb-2 tracking-wider">Other</p>
+        <ul class="space-y-1 text-sm">
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/40">
+              <i data-lucide="bell" class="w-4 h-4 text-yellow-500"></i> Alerts
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/40">
+              <i data-lucide="history" class="w-4 h-4 text-emerald-400"></i> Scan History
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/40">
+              <i data-lucide="bot" class="w-4 h-4 text-green-400"></i> AI Assistant
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/40">
+              <i data-lucide="bar-chart-2" class="w-4 h-4 text-blue-400"></i> Reports
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Sidebar Bottom Action Links -->
+    <div class="border-t border-[#1a2333] pt-3 space-y-1 text-sm">
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-purple-400 hover:bg-slate-800/40">
+        <i data-lucide="users" class="w-4 h-4"></i> Admin Panel
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/40">
+        <i data-lucide="settings" class="w-4 h-4"></i> Settings
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <div class="flex-1 flex flex-col h-screen overflow-y-auto">
+    
+    <!-- Top Navigation Bar -->
+    <header class="h-16 border-b border-[#1a2333] px-6 flex items-center justify-between flex-shrink-0 bg-[#0b111e]">
+      <div class="flex items-center gap-4 flex-1 max-w-xl">
+        <button class="text-slate-400 hover:text-white"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        <div class="relative w-full">
+          <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input type="text" placeholder="Search anything..." class="w-full bg-[#111927] border border-[#1a2333] rounded-lg pl-9 pr-4 py-1.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <!-- Notification Icon -->
+        <button class="relative p-2 text-slate-400 hover:text-white bg-[#111927] border border-[#1a2333] rounded-full">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-semibold">5</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="p-2 text-slate-400 hover:text-white bg-[#111927] border border-[#1a2333] rounded-full">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+
+        <!-- User Profile Dropdown -->
+        <div class="flex items-center gap-3 pl-2 cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Avatar" class="w-8 h-8 rounded-full border border-slate-600 object-cover">
+          <div class="leading-tight text-left">
+            <div class="text-sm font-medium text-white flex items-center gap-1">
+              John Doe <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+            </div>
+            <div class="text-[11px] text-slate-400">Admin</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Body Container -->
+    <main class="p-6 space-y-6">
+      
+      <!-- Greeting & Date Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">Welcome back, John! <span>👋</span></h2>
+          <p class="text-xs text-slate-400 mt-0.5">Here's what's happening with your security today.</p>
+        </div>
+
+        <button class="flex items-center gap-2 text-xs bg-[#111927] border border-[#1a2333] px-3 py-1.5 rounded-lg text-slate-300 hover:border-slate-600">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
+          May 25 - May 31, 2025
+          <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+        </button>
+      </div>
+
+      <!-- Top 5 Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Card 1: Score -->
+        <div class="bg-[#111927] border border-[#1a2333] p-4 rounded-xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-[11px] text-slate-400 font-medium">Overall Security Score</div>
+            <div class="text-lg font-bold text-white"><span class="text-emerald-400">78</span><span class="text-xs text-slate-400 font-normal">/100</span></div>
+            <div class="text-[11px] text-emerald-400">Good</div>
+          </div>
+        </div>
+
+        <!-- Card 2: Total Scans -->
+        <div class="bg-[#111927] border border-[#1a2333] p-4 rounded-xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+            <i data-lucide="scan" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-[11px] text-slate-400 font-medium">Total Scans</div>
+            <div class="text-lg font-bold text-white">128</div>
+            <div class="text-[11px] text-blue-400">+12 this week</div>
+          </div>
+        </div>
+
+        <!-- Card 3: Threats Detected -->
+        <div class="bg-[#111927] border border-[#1a2333] p-4 rounded-xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500">
+            <i data-lucide="shield-alert" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-[11px] text-slate-400 font-medium">Threats Detected</div>
+            <div class="text-lg font-bold text-white">23</div>
+            <div class="text-[11px] text-red-400">+5 this week</div>
+          </div>
+        </div>
+
+        <!-- Card 4: Alerts -->
+        <div class="bg-[#111927] border border-[#1a2333] p-4 rounded-xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
+            <i data-lucide="bell-ring" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-[11px] text-slate-400 font-medium">Alerts</div>
+            <div class="text-lg font-bold text-white">8</div>
+            <div class="text-[11px] text-red-400">High Priority</div>
+          </div>
+        </div>
+
+        <!-- Card 5: Safe Scans -->
+        <div class="bg-[#111927] border border-[#1a2333] p-4 rounded-xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-[11px] text-slate-400 font-medium">Safe Scans</div>
+            <div class="text-lg font-bold text-white">97</div>
+            <div class="text-[11px] text-emerald-400">75.8%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle 3-Column Dashboard Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Risk Level Distribution (Donut Chart) -->
+        <div class="bg-[#111927] border border-[#1a2333] p-5 rounded-xl flex flex-col justify-between">
+          <h3 class="text-sm font-semibold text-white mb-4">Risk Level Distribution</h3>
+          
+          <div class="flex items-center gap-6 my-auto">
+            <!-- CSS Conic Gradient Donut -->
+            <div class="relative w-32 h-32 flex-shrink-0 flex items-center justify-center">
+              <div class="w-full h-full rounded-full donut-chart flex items-center justify-center">
+                <div class="w-20 h-20 bg-[#111927] rounded-full"></div>
+              </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="space-y-2.5 flex-1 text-xs">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span class="text-slate-300 font-medium">Low Risk</span>
+                </div>
+                <span class="text-slate-400 font-mono">45 (35.2%)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+                  <span class="text-slate-300 font-medium">Medium Risk</span>
+                </div>
+                <span class="text-slate-400 font-mono">38 (29.7%)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                  <span class="text-slate-300 font-medium">High Risk</span>
+                </div>
+                <span class="text-slate-400 font-mono">30 (23.4%)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                  <span class="text-slate-300 font-medium">Critical Risk</span>
+                </div>
+                <span class="text-slate-400 font-mono">15 (11.7%)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Scans List -->
+        <div class="bg-[#111927] border border-[#1a2333] p-5 rounded-xl flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-semibold text-white">Recent Scans</h3>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center gap-3">
+                <i data-lucide="bug" class="w-4 h-4 text-red-500"></i>
+                <div>
+                  <p class="font-medium text-slate-200">Phishing URL Scan</p>
+                  <p class="text-[10px] text-slate-500">https://suspicious-site.com</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-red-950/50 text-red-400 border border-red-900/40">High Risk</span>
+            </div>
+
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center gap-3">
+                <i data-lucide="globe" class="w-4 h-4 text-emerald-400"></i>
+                <div>
+                  <p class="font-medium text-slate-200">Website Security Check</p>
+                  <p class="text-[10px] text-slate-500">example.com</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-yellow-950/50 text-yellow-400 border border-yellow-900/40">Medium Risk</span>
+            </div>
+
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center gap-3">
+                <i data-lucide="mail" class="w-4 h-4 text-emerald-400"></i>
+                <div>
+                  <p class="font-medium text-slate-200">Email Header Analysis</p>
+                  <p class="text-[10px] text-slate-500">invoice_email.eml</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-950/50 text-emerald-400 border border-emerald-900/40">Low Risk</span>
+            </div>
+
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center gap-3">
+                <i data-lucide="file-text" class="w-4 h-4 text-purple-400"></i>
+                <div>
+                  <p class="font-medium text-slate-200">File Security Scan</p>
+                  <p class="text-[10px] text-slate-500">document.pdf</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-red-950/50 text-red-400 border border-red-900/40">High Risk</span>
+            </div>
+
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center gap-3">
+                <i data-lucide="map-pin" class="w-4 h-4 text-blue-400"></i>
+                <div>
+                  <p class="font-medium text-slate-200">IP Address Lookup</p>
+                  <p class="text-[10px] text-slate-500">192.168.1.105</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-950/50 text-emerald-400 border border-emerald-900/40">Low Risk</span>
+            </div>
+          </div>
+
+          <div class="text-center pt-2">
+            <a href="#" class="text-xs text-blue-400 hover:underline inline-flex items-center gap-1">View All History &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Recent Alerts List -->
+        <div class="bg-[#111927] border border-[#1a2333] p-5 rounded-xl flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-semibold text-white">Recent Alerts</h3>
+            <a href="#" class="text-xs text-blue-400 hover:underline">View All</a>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-start justify-between text-xs">
+              <div class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-red-500 mt-1 flex-shrink-0"></span>
+                <div>
+                  <p class="font-medium text-slate-200">Multiple failed login attempts</p>
+                  <p class="text-[10px] text-slate-500">192.168.1.105</p>
+                </div>
+              </div>
+              <span class="text-[10px] text-slate-500">2 min ago</span>
+            </div>
+
+            <div class="flex items-start justify-between text-xs">
+              <div class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-yellow-500 mt-1 flex-shrink-0"></span>
+                <div>
+                  <p class="font-medium text-slate-200">Suspicious login from new device</p>
+                  <p class="text-[10px] text-slate-500">Chrome on Windows</p>
+                </div>
+              </div>
+              <span class="text-[10px] text-slate-500">15 min ago</span>
+            </div>
+
+            <div class="flex items-start justify-between text-xs">
+              <div class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-red-500 mt-1 flex-shrink-0"></span>
+                <div>
+                  <p class="font-medium text-slate-200">High risk phishing attempt blocked</p>
+                  <p class="text-[10px] text-slate-500">suspicious-site.com</p>
+                </div>
+              </div>
+              <span class="text-[10px] text-slate-500">1 hr ago</span>
+            </div>
+
+            <div class="flex items-start justify-between text-xs">
+              <div class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-yellow-500 mt-1 flex-shrink-0"></span>
+                <div>
+                  <p class="font-medium text-slate-200">Unusual activity detected</p>
+                  <p class="text-[10px] text-slate-500">Multiple requests in short time</p>
+                </div>
+              </div>
+              <span class="text-[10px] text-slate-500">2 hr ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Security Tool Badges & AI Security Assistant -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: Quick Launch Tools Grid (5 Cols) -->
+        <div class="lg:col-span-5 bg-[#111927] border border-[#1a2333] p-5 rounded-xl flex flex-col justify-between">
+          <h3 class="text-sm font-semibold text-white mb-4">Security Tools</h3>
+          <div class="grid grid-cols-4 gap-3">
+            <!-- Tool Item -->
+            <button class="bg-[#0e1524] border border-[#1c2638] rounded-xl p-3 flex flex-col items-center justify-center text-center hover:border-blue-500 transition-colors">
+              <i data-lucide="bug" class="w-6 h-6 text-red-500 mb-2"></i>
+              <span class="text-[11px] text-slate-300 font-medium leading-tight">Phishing Detector</span>
+            </button>
+            <button class="bg-[#0e1524] border border-[#1c2638] rounded-xl p-3 flex flex-col items-center justify-center text-center hover:border-blue-500 transition-colors">
+              <i data-lucide="globe" class="w-6 h-6 text-emerald-400 mb-2"></i>
+              <span class="text-[11px] text-slate-300 font-medium leading-tight">Website Checker</span>
+            </button>
+            <button class="bg-[#0e1524] border border-[#1c2638] rounded-xl p-3 flex flex-col items-center justify-center text-center hover:border-blue-500 transition-colors">
+              <i data-lucide="file-lock" class="w-6 h-6 text-purple-400 mb-2"></i>
+              <span class="text-[11px] text-slate-300 font-medium leading-tight">File Security</span>
+            </button>
+            <button class="bg-[#0e1524] border border-[#1c2638] rounded-xl p-3 flex flex-col items-center justify-center text-center hover:border-blue-500 transition-colors">
+              <i data-lucide="lock" class="w-6 h-6 text-amber-500 mb-2"></i>
+              <span class="text-[11px] text-slate-300 font-medium leading-tight">Password Analyzer</span>
+            </button>
+
+            <!-- Row 2 -->
+            <button class="bg-[#0e1524] border border-[#1c2638] rounded-xl p-3 flex flex-col items-center justify-center text-center hover:border-blue-500 transition-colors">
+              <i data-lucide="mail" class="w-6 h-6 text-blue-400 mb-2"></i>
+              <span class="text-[11px] text-slate-300 font-medium leading-tight">Email Analyzer</span>
+            </button>
+            <button class="bg-[#0e1524] border border-[#1c2638] rounded-xl p-3 flex flex-col items-center justify-center text-center hover:border-blue-500 transition-colors">
+              <i data-lucide="qr-code" class="w-6 h-6 text-teal-400 mb-2"></i>
+              <span class="text-[11px] text-slate-300 font-medium leading-tight">QR Scanner</span>
+            </button>
+            <button class="bg-[#0e1524] border border-[#1c2638] rounded-xl p-3 flex flex-col items-center justify-center text-center hover:border-blue-500 transition-colors">
+              <i data-lucide="map-pin" class="w-6 h-6 text-sky-400 mb-2"></i>
+              <span class="text-[11px] text-slate-300 font-medium leading-tight">IP / DNS Lookup</span>
+            </button>
+            <button class="bg-[#0e1524] border border-[#1c2638] rounded-xl p-3 flex flex-col items-center justify-center text-center hover:border-blue-500 transition-colors">
+              <i data-lucide="network" class="w-6 h-6 text-pink-500 mb-2"></i>
+              <span class="text-[11px] text-slate-300 font-medium leading-tight">Port Scanner</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: AI Security Assistant (7 Cols) -->
+        <div class="lg:col-span-7 bg-[#111927] border border-[#1a2333] p-5 rounded-xl flex justify-between relative overflow-hidden">
+          <div class="w-full max-w-lg z-10 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-semibold text-white">AI Security Assistant</h3>
+              <p class="text-xs text-slate-400 mt-0.5 mb-3">Ask anything about cybersecurity...</p>
+
+              <!-- Quick prompt pill buttons -->
+              <div class="space-y-2 mb-4">
+                <button class="flex items-center gap-2 text-xs text-slate-300 bg-[#162032] border border-[#212f47] hover:border-slate-500 px-3 py-1.5 rounded-lg w-full text-left transition-colors">
+                  <i data-lucide="help-circle" class="w-3.5 h-3.5 text-slate-400"></i> Is this link safe?
+                </button>
+                <button class="flex items-center gap-2 text-xs text-slate-300 bg-[#162032] border border-[#212f47] hover:border-slate-500 px-3 py-1.5 rounded-lg w-full text-left transition-colors">
+                  <i data-lucide="help-circle" class="w-3.5 h-3.5 text-slate-400"></i> Why was my login flagged?
+                </button>
+                <button class="flex items-center gap-2 text-xs text-slate-300 bg-[#162032] border border-[#212f47] hover:border-slate-500 px-3 py-1.5 rounded-lg w-full text-left transition-colors">
+                  <i data-lucide="help-circle" class="w-3.5 h-3.5 text-slate-400"></i> How to prevent phishing?
+                </button>
+              </div>
+            </div>
+
+            <!-- Assistant Input Box -->
+            <div class="relative">
+              <input type="text" placeholder="Type your question..." class="w-full bg-[#0d1322] border border-[#1f293d] rounded-lg pl-3 pr-10 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500">
+              <button class="absolute right-2 top-1/2 -translate-y-1/2 text-blue-500 hover:text-blue-400 p-1">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Robot Graphic on the right -->
+          <div class="hidden sm:flex items-center justify-center opacity-30 lg:opacity-60 pr-4">
+            <i data-lucide="bot" class="w-36 h-36 text-blue-400"></i>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Initialize Lucide Icons -->
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
